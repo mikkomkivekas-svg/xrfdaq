@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dpp3inline"
+version = "0.1.0"
+description = "Direct-protocol acquisition and fast XRF analysis for KETEK DPP3 detectors"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24", "scipy>=1.10", "PySide6>=6.5", "pyqtgraph>=0.13"]
+
+[project.scripts]
+dpp3inline-headless = "dpp3inline.headless:main"
+
+[project.gui-scripts]
+dpp3inline = "dpp3inline.gui:main"
+
+[tool.setuptools]
+packages = ["dpp3inline"]
