@@ -1,7 +1,7 @@
 """DPP3 simulator: speaks the real low-level protocol over TCP or UDP.
 
 Use it to develop and test without hardware:
-    python -m dpp3inline.simulator --port 3141          (then connect to 127.0.0.1)
+    python -m xrfdaq.simulator --port 3141          (then connect to 127.0.0.1)
 
 The spectrum model is a low-energy XRF case (5 kV Rh tube, air path): Al K, Si K, Ar K and
 Rh L lines over a continuum.  The Si signal drifts slowly so trend plots have something to show.

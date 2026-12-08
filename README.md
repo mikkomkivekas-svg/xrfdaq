@@ -1,4 +1,4 @@
-# DPP3 Inline
+# xrfdaq
 
 Lightweight acquisition and analysis program for KETEK DPP3-based X-ray detectors (VIAMP, AXAS 3.0,
 VICO-DV/AV 3.0). It talks to the DPP3 directly over Ethernet using KETEK's low-level protocol. It does
@@ -21,10 +21,10 @@ Python 3.10 or newer.
 
 ```
 pip install -r requirements.txt
-python -m dpp3inline            # GUI
+python -m xrfdaq            # GUI
 ```
 
-On Windows you can double-click `run_dpp3inline.bat`.
+On Windows you can double-click `run_xrfdaq.bat`.
 
 ## Connecting to the detector
 
@@ -83,7 +83,7 @@ frames* to also keep .mca files.
 Save the configuration from the GUI (File → Save configuration), then run:
 
 ```
-python -m dpp3inline.headless --config line_config.json --out D:\xrf_data
+python -m xrfdaq.headless --config line_config.json --out D:\xrf_data
 ```
 
 It logs to CSV, prints a status line every second, and reconnects automatically after
@@ -92,8 +92,8 @@ communication errors. Stop it with Ctrl+C.
 ## Using the driver from your own code
 
 ```python
-from dpp3inline import DPP3
-from dpp3inline.protocol import StopCondition
+from xrfdaq import DPP3
+from xrfdaq.protocol import StopCondition
 
 with DPP3("192.168.0.100", protocol="tcp") as d:
     d.set_setting("slow_peaking_us", 0.1)

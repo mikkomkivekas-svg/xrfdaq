@@ -1,6 +1,6 @@
 """Run the in-line measurement without a GUI (e.g. as a service on the line PC).
 
-    python -m dpp3inline.headless --config my_config.json [--frames 0] [--out D:/data]
+    python -m xrfdaq.headless --config my_config.json [--frames 0] [--out D:/data]
 
 The configuration file is the one saved from the GUI (File > Save configuration). Results are
 written to a CSV file, one row per frame, and a status line is printed once per second.
@@ -20,7 +20,7 @@ from .device import DPP3
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description="DPP3 Inline headless acquisition")
+    ap = argparse.ArgumentParser(description="xrfdaq headless acquisition")
     ap.add_argument("--config", required=True, help="configuration JSON saved from the GUI")
     ap.add_argument("--frames", type=int, default=0, help="stop after N frames (0 = run forever)")
     ap.add_argument("--out", default=None, help="data folder (default: from config)")

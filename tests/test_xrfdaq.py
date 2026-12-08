@@ -4,11 +4,11 @@ import time
 import numpy as np
 import pytest
 
-from dpp3inline import protocol as pr
-from dpp3inline.acquisition import AcqConfig, AcquisitionEngine, AnalysisSetup, load_mca, save_mca
-from dpp3inline.analysis import Calibration, EnergyCal, LineFit, LineFitConfig, fit_peak
-from dpp3inline.device import DPP3
-from dpp3inline.simulator import SimState, serve
+from xrfdaq import protocol as pr
+from xrfdaq.acquisition import AcqConfig, AcquisitionEngine, AnalysisSetup, load_mca, save_mca
+from xrfdaq.analysis import Calibration, EnergyCal, LineFit, LineFitConfig, fit_peak
+from xrfdaq.device import DPP3
+from xrfdaq.simulator import SimState, serve
 
 
 @pytest.fixture(params=["tcp", "udp"])

@@ -378,7 +378,7 @@ def save_mca(path: str, spectrum: np.ndarray, real_time: float, live_time: float
              cal: EnergyCal | None = None, extra: dict | None = None):
     """Amptek-style .mca text file (opens in PyMca and most XRF tools)."""
     with open(path, "w", encoding="ascii", errors="replace") as f:
-        f.write("<<PMCA SPECTRUM>>\nTAG - dpp3inline\n")
+        f.write("<<PMCA SPECTRUM>>\nTAG - xrfdaq\n")
         f.write("DESCRIPTION - KETEK DPP3 frame\nGAIN - 0\nTHRESHOLD - 0\n")
         f.write(f"LIVE_MODE - 0\nPRESET_TIME - 0\nLIVE_TIME - {live_time:.6f}\nREAL_TIME - {real_time:.6f}\n")
         f.write(f"START_TIME - {datetime.now().strftime('%m/%d/%Y %H:%M:%S')}\nSERIAL_NUMBER - 0\n")

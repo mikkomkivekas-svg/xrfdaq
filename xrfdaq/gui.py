@@ -1,4 +1,4 @@
-"""DPP3 Inline - desktop GUI (PySide6 + pyqtgraph)."""
+"""xrfdaq - desktop GUI (PySide6 + pyqtgraph)."""
 from __future__ import annotations
 
 import json
@@ -19,8 +19,8 @@ from .acquisition import (AcqConfig, AcquisitionEngine, AnalysisSetup, CsvLogger
 from .analysis import LINES, Calibration, EnergyCal, LineFit, LineFitConfig, fit_peak, peak_energy
 from .device import DPP3, SETTINGS
 
-APP = "DPP3 Inline"
-CONFIG_PATH = os.path.join(os.path.expanduser("~"), ".dpp3inline", "config.json")
+APP = "xrfdaq"
+CONFIG_PATH = os.path.join(os.path.expanduser("~"), ".xrfdaq", "config.json")
 STATUS_COLORS = {"OK": "#1b8a3a", "HIGH": "#c0392b", "LOW": "#c0392b"}
 pg.setConfigOptions(antialias=False, background="w", foreground="k")
 
@@ -178,7 +178,7 @@ class MainWindow(QtWidgets.QMainWindow):
         g = QtWidgets.QGroupBox("Logging (repeat modes)")
         f = QtWidgets.QFormLayout(g)
         self.log_enable = QtWidgets.QCheckBox("Write results CSV")
-        self.log_dir = QtWidgets.QLineEdit(os.path.join(os.path.expanduser("~"), "dpp3inline_data"))
+        self.log_dir = QtWidgets.QLineEdit(os.path.join(os.path.expanduser("~"), "xrfdaq_data"))
         b = QtWidgets.QPushButton("…")
         b.setMaximumWidth(30)
         b.clicked.connect(self._pick_log_dir)
@@ -559,7 +559,7 @@ class MainWindow(QtWidgets.QMainWindow):
         if open_:
             p, _ = QtWidgets.QFileDialog.getOpenFileName(self, "Configuration", "", "JSON (*.json)")
         else:
-            p, _ = QtWidgets.QFileDialog.getSaveFileName(self, "Configuration", "dpp3inline_config.json", "JSON (*.json)")
+            p, _ = QtWidgets.QFileDialog.getSaveFileName(self, "Configuration", "xrfdaq_config.json", "JSON (*.json)")
         if p:
             fn(p)
 
